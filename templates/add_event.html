@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container">
+    <h2>Proposer un nouvel événement</h2>
+    
+    <form method="POST" action="/add" class="event-form">
+        
+        <div class="form-group">
+            <label for="title">Titre de l'événement *</label>
+            <input 
+                type="text" 
+                id="title" 
+                name="title" 
+                class="form-control" 
+                placeholder="Coco on mange Crousty"
+            >
+        </div>
+
+        <div class="form-group">
+            <label for="event_type">Type d'événement *</label>
+            <select id="event_type" name="event_type" class="form-control" required>
+                <option value="">-- Choisir un type --</option>
+                <option value="conférence">Conférence</option>
+                <option value="team_building">Team Building</option>
+                <option value="sortie">Sortie</option>
+                <option value="repas_equipe">Repas d'équipe</option>
+                <option value="autre">Autre</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="proposed_date">Date proposée *</label>
+            <input 
+                type="date" 
+                id="proposed_date" 
+                name="proposed_date" 
+                class="form-control" 
+            >
+        </div>
+
+        <div class="form-group">
+            <label for="location">Lieu *</label>
+            <input 
+                type="text" 
+                id="location" 
+                name="location" 
+                class="form-control" 
+                placeholder="Ex: Le 124, Salle de conférence..."
+            >
+        </div>
+
+        <div class="form-group">
+            <label for="description">Description *</label>
+            <textarea 
+                id="description" 
+                name="description" 
+                class="form-control" 
+                rows="5" 
+                placeholder="Décrivez l'événement en quelques mots..."
+            ></textarea>
+        </div>
+
+        <div class="form-actions">
+            <button type="submit" class="btn btn-success btn-lg">✅ Proposer l'événement</button>
+            <a href="/" class="btn btn-secondary">❌ Annuler</a>
+        </div>
+
+    </form>
+</div>
+{% endblock %}
